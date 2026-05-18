@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/check": "^0.9.9",
     "@astrojs/sitemap": "^3.7.2",
     "@astrojs/vercel": "^10.0.7",
     "@sanity/astro": "^3.4.0",
@@ -22,6 +23,10 @@
     "lucide-react": "^1.16.0",
     "resend": "^6.12.3",
     "sanity": "^5.25.1",
-    "stripe": "^22.1.1"
+    "stripe": "^22.1.1",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "vite": "^8.0.13"
   }
 }

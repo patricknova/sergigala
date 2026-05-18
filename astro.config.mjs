@@ -1,8 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { loadEnv } from 'vite';
 import sanity from "@sanity/astro";
 import vercel from "@astrojs/vercel";
 import sitemap from "@astrojs/sitemap";
+
+const { PUBLIC_SANITY_PROJECT_ID } = loadEnv(process.env.NODE_ENV || 'development', process.cwd(), "");
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,7 +13,7 @@ export default defineConfig({
   output: 'server',
   integrations: [
     sanity({
-      projectId: "your_project_id", // À remplacer par PUBLIC_SANITY_PROJECT_ID si besoin de dynamicité
+      projectId: PUBLIC_SANITY_PROJECT_ID || "yfcpjyjt",
       dataset: "production",
       useCdn: true,
       // studioHost: "sergigala", // Optionnel : pour héberger le studio sur /studio

@@ -1,0 +1,157 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+---
+
+<Layout title="À Propos — LumiGala | L'Excellence du Photobooth en Île-de-France">
+	<Navbar />
+	<main>
+		<section class="lg-about-hero">
+			<div class="container">
+				<div class="lg-section-tag">Notre Histoire</div>
+				<h1 class="lg-section-title">L'art de capturer<br><em>vos plus beaux instants.</em></h1>
+				<p class="lg-section-sub">LumiGala est né d'une passion pour l'événementiel et du désir d'offrir une expérience photobooth véritablement haut de gamme.</p>
+			</div>
+		</section>
+
+		<section class="lg-about-content">
+			<div class="container">
+				<div class="lg-about-grid">
+					<div class="lg-about-text">
+						<h2>Pourquoi LumiGala ?</h2>
+						<p>Nous avons constaté que la plupart des photobooths sur le marché manquaient d'élégance et de personnalisation. C'est pourquoi nous avons créé LumiGala : pour allier technologie de pointe et design prestigieux.</p>
+						<p>Notre <strong>Miroir Magique 55″</strong> et notre <strong>Magazine Box de 2 mètres</strong> ne sont pas de simples bornes photo, ce sont des éléments de décoration à part entière qui subliment votre lieu de réception.</p>
+						
+						<div class="lg-values">
+							<div class="lg-value">
+								<span class="lg-value-icon">✨</span>
+								<div>
+									<strong>Qualité Premium</strong>
+									<p>Matériel professionnel, éclairage studio et tirages haute définition.</p>
+								</div>
+							</div>
+							<div class="lg-value">
+								<span class="lg-value-icon">🤝</span>
+								<div>
+									<strong>Accompagnement</strong>
+									<p>Une équipe dédiée pour vous conseiller de la réservation jusqu'au jour J.</p>
+								</div>
+							</div>
+							<div class="lg-value">
+								<span class="lg-value-icon">🎨</span>
+								<div>
+									<strong>Sur-mesure</strong>
+									<p>Personnalisation totale des templates et de l'interface à votre image.</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="lg-about-image">
+						<div class="lg-image-placeholder">
+							<span>Espace Photo Premium</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+	<WhatsAppButton />
+</Layout>
+
+<style>
+	.lg-about-hero {
+		padding: 160px 0 60px;
+		background: var(--ink);
+		color: var(--cream);
+	}
+
+	.lg-about-hero .lg-section-title {
+		color: var(--cream);
+	}
+
+	.lg-about-hero .lg-section-sub {
+		color: rgba(248, 244, 237, 0.7);
+	}
+
+	.lg-about-grid {
+		display: grid;
+		grid-template-columns: 1.2fr 1fr;
+		gap: 80px;
+		padding: 100px 0;
+		align-items: center;
+	}
+
+	@media (max-width: 900px) {
+		.lg-about-grid {
+			grid-template-columns: 1fr;
+			gap: 40px;
+		}
+	}
+
+	.lg-about-text h2 {
+		font-family: "Cormorant Garamond", serif;
+		font-size: 42px;
+		color: var(--bordeaux-deep);
+		margin-bottom: 25px;
+	}
+
+	.lg-about-text p {
+		font-size: 17px;
+		color: var(--muted);
+		line-height: 1.8;
+		margin-bottom: 20px;
+	}
+
+	.lg-values {
+		margin-top: 40px;
+		display: flex;
+		flex-direction: column;
+		gap: 25px;
+	}
+
+	.lg-value {
+		display: flex;
+		gap: 20px;
+	}
+
+	.lg-value-icon {
+		font-size: 30px;
+	}
+
+	.lg-value strong {
+		display: block;
+		font-size: 18px;
+		font-family: "Cormorant Garamond", serif;
+		color: var(--bordeaux);
+		margin-bottom: 5px;
+	}
+
+	.lg-value p {
+		font-size: 14px;
+		margin-bottom: 0;
+	}
+
+	.lg-image-placeholder {
+		aspect-ratio: 4 / 5;
+		background: var(--cream-deep);
+		border: 1px solid var(--gold);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--gold-deep);
+		font-family: "Cormorant Garamond", serif;
+		font-size: 24px;
+		font-style: italic;
+		position: relative;
+	}
+
+	.lg-image-placeholder::after {
+		content: "";
+		position: absolute;
+		inset: 20px;
+		border: 1px solid rgba(212, 175, 55, 0.2);
+	}
+</style>

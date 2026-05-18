@@ -138,17 +138,31 @@
 
 <script>
   // Tarifs des formules pour le récap
-  const PRICES = {essence:599,signature:849,prestige:1290};
-  const CAUTIONS = {empreinte:0,assurance:29,annulation:19};
-  const STATE = {date:'13 juin 2026',type:'particulier',formule:'signature',caution:'empreinte',theme:'wedding',names:'',dateEvent:''};
+  const PRICES: Record<string, number> = {essence:599,signature:849,prestige:1290};
+  const CAUTIONS: Record<string, number> = {empreinte:0,assurance:29,annulation:19};
+  
+  interface BookingState {
+    date: string;
+    type: string;
+    formule: string;
+    caution: string;
+    theme: string;
+    names: string;
+    dateEvent: string;
+    [key: string]: string;
+  }
+
+  const STATE: BookingState = {date:'13 juin 2026',type:'particulier',formule:'signature',caution:'empreinte',theme:'wedding',names:'',dateEvent:''};
 
   // Selector helper
-  function setupSelector(selector,stateKey,attr){
+  function setupSelector(selector: string, stateKey: string, attr: string){
     document.querySelectorAll(selector).forEach(el=>{
-      el.addEventListener('click', function() {
-        this.parentNode.querySelectorAll(selector).forEach(s=>s.classList.remove('selected'));
-        this.classList.add('selected');
-        STATE[stateKey]=this.dataset[attr];
+      el.addEventListener('click', (e: Event) => {
+        const target = e.currentTarget as HTMLElement;
+        const parent = target.parentNode as HTMLElement;
+        parent.querySelectorAll(selector).forEach(s=>s.classList.remove('selected'));
+        target.classList.add('selected');
+        STATE[stateKey]=target.dataset[attr] || '';
         updateRecap();
       });
     });
@@ -160,18 +174,19 @@
 
   // Calendar
   document.querySelectorAll('.lg-cal-day:not(.disabled)').forEach(d=>{
-    d.addEventListener('click',function(){
+    d.addEventListener('click', (e: Event) => {
+      const target = e.currentTarget as HTMLElement;
       document.querySelectorAll('.lg-cal-day').forEach(x=>x.classList.remove('selected'));
-      this.classList.add('selected');
-      STATE.date=this.textContent.trim()+' juin 2026';
+      target.classList.add('selected');
+      STATE.date=(target.textContent || '').trim()+' juin 2026';
     });
   });
 
   // Inputs
   const namesInput=document.getElementById('lgNames');
   const dateInput=document.getElementById('lgDate');
-  if(namesInput) namesInput.addEventListener('input',e=>STATE.names=(e.target as HTMLInputElement).value);
-  if(dateInput) dateInput.addEventListener('input',e=>STATE.dateEvent=(e.target as HTMLInputElement).value);
+  if(namesInput) namesInput.addEventListener('input', (e: Event) => STATE.names=(e.target as HTMLInputElement).value);
+  if(dateInput) dateInput.addEventListener('input', (e: Event) => STATE.dateEvent=(e.target as HTMLInputElement).value);
 
   // Total recap
   function updateRecap(){
@@ -184,11 +199,13 @@
 
   // Package CTAs → preselect + scroll
   document.querySelectorAll('.lg-pkg-cta').forEach(btn=>{
-    btn.addEventListener('click',function(e){
-      const pack=(this as HTMLElement).dataset.pack;
+    btn.addEventListener('click', (e: Event) => {
+      const target = e.currentTarget as HTMLElement;
+      const pack=target.dataset.pack;
       if(pack && pack!=='corporate' && PRICES[pack]){
         document.querySelectorAll('.lg-formule').forEach(f=>{
-          f.classList.toggle('selected',(f as HTMLElement).dataset.formule===pack);
+          const formulaEl = f as HTMLElement;
+          formulaEl.classList.toggle('selected', formulaEl.dataset.formule===pack);
         });
         STATE.formule=pack;
         updateRecap();
@@ -197,14 +214,15 @@
   });
 
   // Stripe Checkout — via API Action
-  const checkoutBtn=document.getElementById('lgCheckout');
+  const checkoutBtn=document.getElementById('lgCheckout') as HTMLAnchorElement | null;
   if(checkoutBtn){
-    checkoutBtn.addEventListener('click',async function(e){
+    checkoutBtn.addEventListener('click',async (e: Event) => {
       e.preventDefault();
       
-      checkoutBtn.textContent = 'Chargement...';
-      checkoutBtn.style.opacity = '0.7';
-      checkoutBtn.style.pointerEvents = 'none';
+      const btn = e.currentTarget as HTMLAnchorElement;
+      btn.textContent = 'Chargement...';
+      btn.style.opacity = '0.7';
+      btn.style.pointerEvents = 'none';
 
       try {
         const response = await fetch('/api/checkout', {
@@ -217,9 +235,9 @@
         
         if (error) {
           alert('Erreur : ' + error);
-          checkoutBtn.textContent = "Payer l'acompte sécurisé Stripe →";
-          checkoutBtn.style.opacity = '1';
-          checkoutBtn.style.pointerEvents = 'auto';
+          btn.textContent = "Payer l'acompte sécurisé Stripe →";
+          btn.style.opacity = '1';
+          btn.style.pointerEvents = 'auto';
           return;
         }
 
@@ -227,9 +245,9 @@
       } catch (err) {
         console.error(err);
         alert('Une erreur est survenue lors de la redirection vers Stripe.');
-        checkoutBtn.textContent = "Payer l'acompte sécurisé Stripe →";
-        checkoutBtn.style.opacity = '1';
-        checkoutBtn.style.pointerEvents = 'auto';
+        btn.textContent = "Payer l'acompte sécurisé Stripe →";
+        btn.style.opacity = '1';
+        btn.style.pointerEvents = 'auto';
       }
     });
   }

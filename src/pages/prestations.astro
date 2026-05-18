@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Pricing from '../components/Pricing.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+---
+
+<Layout title="Prestations — LumiGala | Formules Miroir Magique & Magazine Box">
+	<Navbar />
+	<main>
+		<section class="lg-prestations-hero">
+			<div class="container">
+				<div class="lg-section-tag">Nos Formules</div>
+				<h1 class="lg-section-title">Des offres adaptées<br><em>à chaque événement.</em></h1>
+				<p class="lg-section-sub">Découvrez nos packs tout inclus pour le Miroir Magique et nos options personnalisées pour la Magazine Box.</p>
+			</div>
+		</section>
+
+		<Pricing />
+
+		<section class="lg-options-supplementaires">
+			<div class="container">
+				<h2 class="lg-section-title">Options <em>sur-mesure</em></h2>
+				<div class="lg-options-grid">
+					<div class="lg-option-item">
+						<span class="lg-option-icon">📸</span>
+						<h3>Livre d'or personnalisé</h3>
+						<p>Un album haut de gamme pour recueillir les photos et les messages de vos invités.</p>
+					</div>
+					<div class="lg-option-item">
+						<span class="lg-option-icon">🎭</span>
+						<h3>Accessoires thématiques</h3>
+						<p>Des props premium sélectionnés selon le thème de votre soirée.</p>
+					</div>
+					<div class="lg-option-item">
+						<span class="lg-option-icon">💨</span>
+						<h3>Machine à fumée lourde</h3>
+						<p>Pour une entrée magistrale ou une ouverture de bal féérique.</p>
+					</div>
+					<div class="lg-option-item">
+						<span class="lg-option-icon">✨</span>
+						<h3>Étincelles froides</h3>
+						<p>Un effet wow sécurisé pour vos moments forts.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+	<WhatsAppButton />
+</Layout>
+
+<style>
+	.lg-prestations-hero {
+		padding: 160px 0 60px;
+		background: var(--cream-deep);
+	}
+
+	.lg-options-supplementaires {
+		padding: 100px 0;
+		background: white;
+	}
+
+	.lg-options-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		gap: 30px;
+		margin-top: 50px;
+	}
+
+	.lg-option-item {
+		padding: 30px;
+		border: 1px solid var(--line);
+		transition: all 0.3s;
+	}
+
+	.lg-option-item:hover {
+		border-color: var(--gold);
+		transform: translateY(-5px);
+	}
+
+	.lg-option-icon {
+		font-size: 32px;
+		margin-bottom: 20px;
+		display: block;
+	}
+
+	.lg-option-item h3 {
+		font-family: "Cormorant Garamond", serif;
+		font-size: 24px;
+		color: var(--bordeaux-deep);
+		margin-bottom: 10px;
+	}
+
+	.lg-option-item p {
+		font-size: 14px;
+		color: var(--muted);
+		line-height: 1.6;
+	}
+</style>

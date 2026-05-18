@@ -22,7 +22,7 @@ export const POST: APIRoute = async ({ request }) => {
     const session = event.data.object as any;
     
     // Extraire les métadonnées
-    const { formule, date, type, names, dateEvent, theme, caution } = session.metadata;
+    const { formule, date, type, names, theme, caution } = session.metadata;
 
     // Enregistrer dans Supabase
     const { error } = await supabase

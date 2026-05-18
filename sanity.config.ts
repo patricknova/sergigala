@@ -5,8 +5,8 @@ export default defineConfig({
   name: 'default',
   title: 'LumiGala Studio',
 
-  projectId: 'your_project_id',
-  dataset: 'production',
+  projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID || 'yfcpjyjt',
+  dataset: import.meta.env.PUBLIC_SANITY_DATASET || 'production',
 
   plugins: [structureTool()],
 
