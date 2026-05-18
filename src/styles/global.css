@@ -1,0 +1,2501 @@
+:root {
+  --cream: #f8f4ed;
+  --cream-deep: #f0eae0;
+  --bordeaux: #5a0f1b;
+  --bordeaux-deep: #3d0913;
+  --bordeaux-light: #7a1f2d;
+  --gold: #d4af37;
+  --gold-deep: #a88825;
+  --gold-light: #e5c758;
+  --ink: #0a0807;
+  --ink-soft: #1a1614;
+  --line: #e0d4c0;
+  --muted: #6b5d4c;
+  --success: #a8d5a8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   NAVIGATION
+   ════════════════════════════════════════════════════════════════ */
+nav.lg-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 18px 40px;
+  background: rgba(248, 244, 237, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+nav.lg-nav.scrolled {
+  border-bottom-color: var(--line);
+}
+
+.lg-nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.lg-logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--bordeaux);
+  text-decoration: none;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.lg-logo .lumi {
+  color: var(--bordeaux);
+}
+
+.lg-logo .gala {
+  color: var(--gold-deep);
+  font-style: italic;
+}
+
+.lg-logo .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin: 0 6px;
+  align-self: center;
+}
+
+.lg-nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.lg-nav-links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.lg-nav-links a:hover {
+  color: var(--bordeaux);
+}
+
+.lg-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lg-nav-phone {
+  color: var(--bordeaux);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s;
+}
+
+.lg-nav-phone:hover {
+  color: var(--gold-deep);
+}
+
+.lg-nav-phone svg {
+  width: 16px;
+  height: 16px;
+}
+
+.lg-nav-cta {
+  background: var(--bordeaux);
+  color: var(--cream);
+  padding: 13px 26px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  font-family: "Inter", sans-serif;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.lg-nav-cta:hover {
+  background: var(--bordeaux-deep);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1100px) {
+  .lg-nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .lg-nav-phone span {
+    display: none;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   HERO — Miroir Magique + Magazine Box en combo visuel
+   ════════════════════════════════════════════════════════════════ */
+.lg-hero {
+  min-height: 100vh;
+  padding: 140px 0 100px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.lg-hero::before {
+  content: "";
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.08) 0%,
+    transparent 60%
+  );
+  border-radius: 50%;
+}
+
+.lg-hero::after {
+  content: "";
+  position: absolute;
+  bottom: -100px;
+  left: -100px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(90, 15, 27, 0.06) 0%,
+    transparent 60%
+  );
+  border-radius: 50%;
+}
+
+.lg-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 80px;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 1000px) {
+  .lg-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+}
+
+.lg-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 32px;
+}
+
+.lg-tag::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.lg-hero h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(46px, 6.5vw, 92px);
+  font-weight: 500;
+  line-height: 0.97;
+  letter-spacing: -0.025em;
+  margin-bottom: 28px;
+  color: var(--bordeaux-deep);
+}
+
+.lg-hero h1 em {
+  font-style: italic;
+  color: var(--gold-deep);
+  font-weight: 400;
+}
+
+.lg-hero-sub {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 480px;
+  margin-bottom: 40px;
+}
+
+.lg-hero-sub strong {
+  color: var(--bordeaux);
+  font-weight: 500;
+}
+
+.lg-cta-group {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.lg-btn-primary {
+  background: var(--bordeaux);
+  color: var(--cream);
+  padding: 18px 36px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Inter", sans-serif;
+}
+
+.lg-btn-primary:hover {
+  background: var(--bordeaux-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -8px rgba(90, 15, 27, 0.4);
+}
+
+.lg-btn-secondary {
+  background: transparent;
+  color: var(--bordeaux);
+  padding: 18px 0;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--bordeaux);
+  transition: all 0.3s;
+  font-family: "Inter", sans-serif;
+}
+
+.lg-btn-secondary:hover {
+  color: var(--gold-deep);
+  border-color: var(--gold);
+}
+
+.lg-hero-trust {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.lg-hero-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.lg-hero-trust-item svg {
+  width: 18px;
+  height: 18px;
+  color: var(--gold-deep);
+  flex-shrink: 0;
+}
+
+/* ─── HERO VISUAL : Miroir + Magazine Box combo ─── */
+.lg-hero-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Le Miroir Magique en CSS (façade) */
+.lg-mirror {
+  position: absolute;
+  left: 8%;
+  top: 8%;
+  width: 42%;
+  height: 84%;
+  z-index: 2;
+  transform: rotate(-2deg);
+  transition: transform 0.6s;
+}
+
+.lg-mirror:hover {
+  transform: rotate(0);
+}
+
+.lg-mirror-frame {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--ink) 0%, var(--ink-soft) 100%);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 40px 80px -20px rgba(10, 8, 7, 0.5),
+    inset 0 0 0 1px rgba(212, 175, 55, 0.25);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.lg-mirror-ring {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--cream) 0%,
+    var(--gold-light) 70%,
+    var(--gold-deep) 100%
+  );
+  box-shadow: 0 0 30px rgba(229, 199, 88, 0.7), 0 0 50px rgba(229, 199, 88, 0.4);
+  z-index: 3;
+}
+
+.lg-mirror-screen {
+  flex: 1;
+  margin-top: 54px;
+  border-radius: 6px;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.18) 0%,
+    rgba(122, 31, 45, 0.4) 50%,
+    rgba(10, 8, 7, 0.95) 100%
+  );
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lg-mirror-reflection {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(248, 244, 237, 0.06) 45%,
+    rgba(248, 244, 237, 0.18) 50%,
+    rgba(248, 244, 237, 0.06) 55%,
+    transparent 70%
+  );
+}
+
+.lg-mirror-tap {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--gold-light);
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+}
+
+.lg-mirror-tap small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-style: normal;
+  font-family: "Inter", sans-serif;
+  margin-top: 8px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.lg-mirror-base {
+  height: 18px;
+  margin-top: 14px;
+  background: var(--ink);
+  border-radius: 0 0 6px 6px;
+  position: relative;
+}
+
+.lg-mirror-base::before,
+.lg-mirror-base::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  width: 18px;
+  height: 8px;
+  background: var(--ink-soft);
+  border-radius: 50%;
+}
+
+.lg-mirror-base::before {
+  left: 20%;
+}
+
+.lg-mirror-base::after {
+  right: 20%;
+}
+
+/* Le Magazine Box derrière, légèrement décalé */
+.lg-magbox {
+  position: absolute;
+  right: 6%;
+  top: 14%;
+  width: 48%;
+  height: 74%;
+  z-index: 1;
+  transform: rotate(3deg);
+  transition: transform 0.6s;
+}
+
+.lg-magbox:hover {
+  transform: rotate(0) scale(1.02);
+}
+
+.lg-magbox-frame {
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  padding: 18px;
+  box-shadow: 0 35px 70px -18px rgba(10, 8, 7, 0.4);
+  border: 1px solid var(--gold);
+}
+
+.lg-magbox-inner {
+  height: 100%;
+  background: linear-gradient(135deg, #fff8e8 0%, #f4e9cb 100%);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.lg-mag-issue {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--bordeaux);
+  text-transform: uppercase;
+}
+
+.lg-mag-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: var(--bordeaux-deep);
+  margin-top: 8px;
+}
+
+.lg-mag-subtitle {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--gold-deep);
+  margin-top: 6px;
+}
+
+.lg-mag-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 11px;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.lg-mag-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: var(--bordeaux);
+  text-transform: uppercase;
+}
+
+.lg-mag-footer .names {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--gold-deep);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.lg-barcode {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 22px;
+}
+
+.lg-barcode span {
+  background: var(--bordeaux-deep);
+  width: 2px;
+}
+
+.lg-barcode span:nth-child(odd) {
+  height: 100%;
+}
+.lg-barcode span:nth-child(even) {
+  height: 80%;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SECTIONS COMMUNES
+   ════════════════════════════════════════════════════════════════ */
+section {
+  padding: 120px 0;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 80px 0;
+  }
+}
+
+.lg-section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 24px;
+}
+
+.lg-section-tag::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.lg-section-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  max-width: 700px;
+  color: var(--bordeaux-deep);
+}
+
+.lg-section-title em {
+  font-style: italic;
+  color: var(--gold-deep);
+  font-weight: 400;
+}
+
+.lg-section-sub {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 620px;
+  line-height: 1.7;
+  margin-bottom: 70px;
+}
+
+.lg-section-sub strong {
+  color: var(--bordeaux);
+  font-weight: 500;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   ÉVÉNEMENTS
+   ════════════════════════════════════════════════════════════════ */
+.lg-events {
+  background: var(--cream-deep);
+}
+
+.lg-events-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1100px) {
+  .lg-events-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .lg-events-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lg-event {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lg-event:hover {
+  transform: translateY(-8px);
+}
+
+.lg-event-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.lg-event.wedding .lg-event-bg {
+  background: radial-gradient(
+      circle at 30% 20%,
+      rgba(212, 175, 55, 0.25),
+      transparent 50%
+    ),
+    linear-gradient(135deg, #5a0f1b 0%, #3d0913 100%);
+}
+
+.lg-event.birthday .lg-event-bg {
+  background: radial-gradient(
+      circle at 70% 30%,
+      rgba(212, 175, 55, 0.3),
+      transparent 50%
+    ),
+    linear-gradient(135deg, #7a1f2d 0%, #3d0913 100%);
+}
+
+.lg-event.gala .lg-event-bg {
+  background: radial-gradient(
+      circle at 50% 30%,
+      rgba(212, 175, 55, 0.2),
+      transparent 50%
+    ),
+    linear-gradient(135deg, #1a1614 0%, #0a0807 100%);
+}
+
+.lg-event.corporate .lg-event-bg {
+  background: radial-gradient(
+      circle at 30% 40%,
+      rgba(212, 175, 55, 0.18),
+      transparent 50%
+    ),
+    linear-gradient(135deg, #3d0913 0%, #0a0807 100%);
+}
+
+.lg-event-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 50%,
+    rgba(10, 8, 7, 0.7) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 28px;
+  color: var(--cream);
+}
+
+.lg-event-icon {
+  width: 60px;
+  height: 60px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition: all 0.4s;
+}
+
+.lg-event:hover .lg-event-icon {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.lg-event-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+
+.lg-event-name {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  color: var(--cream);
+}
+
+.lg-event-desc {
+  font-size: 13px;
+  color: rgba(248, 244, 237, 0.7);
+  line-height: 1.5;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   POURQUOI LUMIGALA (remplace les fausses preuves)
+   ════════════════════════════════════════════════════════════════ */
+.lg-why {
+  padding: 140px 0;
+  background: var(--cream);
+}
+
+.lg-why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 60px;
+}
+
+@media (max-width: 1000px) {
+  .lg-why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .lg-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lg-why-card {
+  padding: 36px 28px;
+  border-top: 2px solid var(--gold);
+  background: var(--cream-deep);
+  transition: all 0.4s;
+}
+
+.lg-why-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 50px -15px rgba(90, 15, 27, 0.12);
+}
+
+.lg-why-icon {
+  font-size: 32px;
+  margin-bottom: 24px;
+  display: block;
+}
+
+.lg-why-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--bordeaux-deep);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.lg-why-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   LE MIROIR MAGIQUE — NEW SECTION
+   ════════════════════════════════════════════════════════════════ */
+.lg-mirror-section {
+  background: var(--ink);
+  color: var(--cream);
+  overflow: hidden;
+  position: relative;
+}
+
+.lg-mirror-section::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -300px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.12) 0%,
+    transparent 60%
+  );
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.lg-mirror-section .lg-section-title {
+  color: var(--cream);
+}
+
+.lg-mirror-section .lg-section-sub {
+  color: rgba(248, 244, 237, 0.7);
+}
+
+.lg-mirror-section .lg-section-tag {
+  color: var(--gold-light);
+}
+
+.lg-mirror-section .lg-section-tag::before {
+  background: var(--gold-light);
+}
+
+.lg-mirror-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 1000px) {
+  .lg-mirror-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+}
+
+.lg-mirror-features {
+  list-style: none;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.lg-mirror-features li {
+  display: flex;
+  gap: 24px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.lg-mirror-features li:last-child {
+  border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.lg-mirror-num {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 34px;
+  color: var(--gold-light);
+  line-height: 1;
+  font-style: italic;
+  min-width: 40px;
+  font-weight: 600;
+}
+
+.lg-mirror-feature h4 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 6px;
+}
+
+.lg-mirror-feature p {
+  font-size: 14px;
+  color: rgba(248, 244, 237, 0.65);
+  line-height: 1.6;
+}
+
+.lg-mirror-specs {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.lg-spec {
+  display: flex;
+  flex-direction: column;
+}
+
+.lg-spec-value {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.lg-spec-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(248, 244, 237, 0.55);
+  margin-top: 4px;
+}
+
+/* Visuel du miroir grand format à droite */
+.lg-mirror-showcase {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 600px;
+}
+
+.lg-mirror-big {
+  width: 340px;
+  height: 560px;
+  position: relative;
+  transform: rotate(-1deg);
+}
+
+.lg-mirror-big-frame {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #1a1614 0%, #0a0807 100%);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 50px 100px -25px rgba(10, 8, 7, 0.7),
+    inset 0 0 0 1px rgba(212, 175, 55, 0.3),
+    0 0 80px -20px rgba(212, 175, 55, 0.25);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.lg-mirror-big-ring {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fffef9 0%,
+    var(--gold-light) 60%,
+    var(--gold-deep) 100%
+  );
+  box-shadow: 0 0 40px rgba(229, 199, 88, 0.8), 0 0 80px rgba(229, 199, 88, 0.4);
+  z-index: 3;
+  animation: lg-pulse 3s ease-in-out infinite;
+}
+
+@keyframes lg-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 40px rgba(229, 199, 88, 0.8), 0 0 80px rgba(229, 199, 88, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 60px rgba(229, 199, 88, 1), 0 0 120px rgba(229, 199, 88, 0.5);
+  }
+}
+
+.lg-mirror-big-screen {
+  flex: 1;
+  margin-top: 66px;
+  border-radius: 8px;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.22) 0%,
+    rgba(122, 31, 45, 0.5) 45%,
+    rgba(10, 8, 7, 0.95) 100%
+  );
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lg-mirror-big-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(248, 244, 237, 0.08) 45%,
+    rgba(248, 244, 237, 0.22) 50%,
+    rgba(248, 244, 237, 0.08) 55%,
+    transparent 70%
+  );
+  animation: lg-shine 4s ease-in-out infinite;
+}
+
+@keyframes lg-shine {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(20px);
+  }
+}
+
+.lg-mirror-big-tap {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--gold-light);
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  padding: 0 30px;
+}
+
+.lg-mirror-big-tap small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-style: normal;
+  font-family: "Inter", sans-serif;
+  margin-top: 14px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.lg-mirror-big-base {
+  height: 24px;
+  margin-top: 18px;
+  background: var(--ink);
+  border-radius: 0 0 8px 8px;
+  position: relative;
+}
+
+.lg-mirror-big-base::before,
+.lg-mirror-big-base::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  width: 24px;
+  height: 10px;
+  background: var(--ink-soft);
+  border-radius: 50%;
+}
+
+.lg-mirror-big-base::before {
+  left: 18%;
+}
+
+.lg-mirror-big-base::after {
+  right: 18%;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   MAGAZINE BOX SECTION
+   ════════════════════════════════════════════════════════════════ */
+.lg-magbox-section {
+  background: var(--cream-deep);
+  overflow: hidden;
+}
+
+.lg-magbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+}
+
+@media (max-width: 1000px) {
+  .lg-magbox-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+}
+
+.lg-magbox-features {
+  list-style: none;
+  margin-top: 48px;
+}
+
+.lg-magbox-features li {
+  display: flex;
+  gap: 24px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.lg-magbox-features li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.lg-magbox-num {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 34px;
+  color: var(--gold-deep);
+  line-height: 1;
+  font-style: italic;
+  min-width: 40px;
+  font-weight: 600;
+}
+
+.lg-magbox-feature-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--bordeaux-deep);
+  margin-bottom: 6px;
+}
+
+.lg-magbox-feature-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.lg-magbox-display {
+  display: flex;
+  gap: 20px;
+  perspective: 1500px;
+}
+
+.lg-mag-card {
+  flex: 1;
+  aspect-ratio: 3 / 4;
+  background: var(--ink);
+  padding: 18px 14px;
+  box-shadow: 0 30px 60px -15px rgba(10, 8, 7, 0.35);
+  transition: transform 0.5s;
+  border: 1px solid var(--gold);
+}
+
+.lg-mag-card-inner {
+  height: 100%;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lg-mag-1 {
+  transform: rotateY(8deg) translateZ(20px);
+  z-index: 2;
+}
+
+.lg-mag-1 .lg-mag-card-inner {
+  background: linear-gradient(135deg, #fff8e8 0%, #f4e9cb 100%);
+}
+
+.lg-mag-2 {
+  transform: rotateY(-8deg) translateZ(-20px) translateY(20px);
+  margin-left: -30px;
+}
+
+.lg-mag-2 .lg-mag-card-inner {
+  background: linear-gradient(135deg, #5a0f1b 0%, #3d0913 100%);
+  color: var(--cream);
+}
+
+.lg-mag-2 .lg-mag-issue {
+  color: var(--gold-light);
+}
+
+.lg-mag-2 .lg-mag-title {
+  color: var(--gold-light);
+}
+
+.lg-mag-2 .lg-mag-sub {
+  color: var(--gold-light);
+}
+
+.lg-mag-2 .lg-mag-bottom {
+  color: var(--gold-light);
+}
+
+.lg-mag-2 .lg-mag-names {
+  color: var(--gold-light);
+}
+
+.lg-mag-1 .lg-mag-bottom {
+  color: var(--bordeaux);
+}
+
+.lg-mag-1 .lg-mag-names {
+  color: var(--gold-deep);
+}
+
+.lg-mag-sub {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 16px;
+  margin-top: 6px;
+  color: var(--gold-deep);
+}
+
+.lg-mag-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.lg-mag-names {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   PRESTATIONS — 3 packs MIRROR + Corporate
+   ════════════════════════════════════════════════════════════════ */
+.lg-packages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+@media (max-width: 900px) {
+  .lg-packages {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lg-pkg {
+  background: var(--cream-deep);
+  padding: 48px 36px 40px;
+  position: relative;
+  transition: all 0.4s;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+}
+
+.lg-pkg:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 30px 60px -20px rgba(90, 15, 27, 0.18);
+}
+
+.lg-pkg.featured {
+  background: var(--bordeaux);
+  color: var(--cream);
+  border-color: var(--gold);
+}
+
+.lg-pkg.featured .lg-pkg-name,
+.lg-pkg.featured .lg-pkg-price,
+.lg-pkg.featured .lg-pkg-includes li {
+  color: var(--cream);
+}
+
+.lg-pkg-flag {
+  position: absolute;
+  top: -12px;
+  left: 36px;
+  background: var(--gold);
+  color: var(--bordeaux-deep);
+  padding: 5px 18px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.lg-pkg-tier {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 14px;
+}
+
+.lg-pkg.featured .lg-pkg-tier {
+  color: var(--gold-light);
+}
+
+.lg-pkg-name {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--bordeaux-deep);
+  margin-bottom: 8px;
+}
+
+.lg-pkg-tagline {
+  font-size: 14px;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 28px;
+  min-height: 42px;
+}
+
+.lg-pkg.featured .lg-pkg-tagline {
+  color: rgba(248, 244, 237, 0.78);
+}
+
+.lg-pkg-price {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 54px;
+  font-weight: 500;
+  color: var(--bordeaux);
+  margin-bottom: 4px;
+  line-height: 1;
+}
+
+.lg-pkg.featured .lg-pkg-price {
+  color: var(--gold-light);
+}
+
+.lg-pkg-price-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+.lg-pkg.featured .lg-pkg-price-meta {
+  color: rgba(248, 244, 237, 0.6);
+}
+
+.lg-pkg-tva {
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 30px;
+  font-style: italic;
+}
+
+.lg-pkg.featured .lg-pkg-tva {
+  color: rgba(248, 244, 237, 0.5);
+}
+
+.lg-tout-inclus {
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.15) 0%,
+    rgba(212, 175, 55, 0.05) 100%
+  );
+  border: 1px solid var(--gold);
+  padding: 14px 16px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lg-pkg.featured .lg-tout-inclus {
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.18) 0%,
+    rgba(212, 175, 55, 0.05) 100%
+  );
+  border-color: var(--gold-light);
+}
+
+.lg-tout-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.lg-pkg.featured .lg-tout-label {
+  color: var(--gold-light);
+}
+
+.lg-tout-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--bordeaux-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.lg-tout-detail {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--bordeaux-deep);
+  line-height: 1.4;
+}
+
+.lg-pkg.featured .lg-tout-detail {
+  color: rgba(248, 244, 237, 0.9);
+}
+
+.lg-tout-detail strong {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+
+.lg-pkg.featured .lg-tout-detail strong {
+  color: var(--gold-light);
+}
+
+.lg-pkg-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 0 0 24px;
+}
+
+.lg-pkg.featured .lg-pkg-divider {
+  background: rgba(212, 175, 55, 0.25);
+}
+
+.lg-pkg-includes {
+  list-style: none;
+  margin-bottom: 32px;
+  flex: 1;
+}
+
+.lg-pkg-includes li {
+  padding: 9px 0 9px 26px;
+  position: relative;
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.lg-pkg-includes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 14px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.lg-pkg.featured .lg-pkg-includes li {
+  color: rgba(248, 244, 237, 0.9);
+}
+
+.lg-pkg.featured .lg-pkg-includes li::before {
+  background: var(--gold-light);
+}
+
+.lg-pkg-cta {
+  display: block;
+  text-align: center;
+  background: transparent;
+  color: var(--bordeaux);
+  border: 1px solid var(--bordeaux);
+  padding: 16px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  cursor: pointer;
+  width: 100%;
+  font-family: "Inter", sans-serif;
+}
+
+.lg-pkg-cta:hover {
+  background: var(--bordeaux);
+  color: var(--cream);
+}
+
+.lg-pkg.featured .lg-pkg-cta {
+  background: var(--gold);
+  color: var(--bordeaux-deep);
+  border-color: var(--gold);
+}
+
+.lg-pkg.featured .lg-pkg-cta:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+/* Encart Corporate sous les 3 packs */
+.lg-corporate {
+  margin-top: 50px;
+  background: linear-gradient(135deg, var(--ink-soft) 0%, var(--ink) 100%);
+  padding: 48px 56px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 48px;
+  align-items: center;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.lg-corporate::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.12) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+}
+
+@media (max-width: 768px) {
+  .lg-corporate {
+    grid-template-columns: 1fr;
+    padding: 36px 28px;
+  }
+}
+
+.lg-corporate-content {
+  position: relative;
+  z-index: 2;
+}
+
+.lg-corporate-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 18px;
+}
+
+.lg-corporate-tag::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.lg-corporate h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 12px;
+  line-height: 1.1;
+}
+
+.lg-corporate h3 em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.lg-corporate p {
+  color: rgba(248, 244, 237, 0.75);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 520px;
+  margin-bottom: 20px;
+}
+
+.lg-corporate-feats {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.lg-corporate-feat {
+  font-size: 13px;
+  color: rgba(248, 244, 237, 0.85);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lg-corporate-feat::before {
+  content: "✓";
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.lg-corporate-price {
+  position: relative;
+  z-index: 2;
+  text-align: right;
+}
+
+.lg-corporate-price-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(248, 244, 237, 0.6);
+  margin-bottom: 6px;
+}
+
+.lg-corporate-price-value {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 48px;
+  color: var(--gold-light);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.lg-corporate-price-meta {
+  font-size: 12px;
+  color: rgba(248, 244, 237, 0.55);
+  margin-top: 4px;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.lg-corporate a {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--bordeaux-deep);
+  padding: 14px 26px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+.lg-corporate a:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   TUNNEL DE RÉSERVATION
+   ════════════════════════════════════════════════════════════════ */
+.lg-workflow {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.lg-workflow .lg-section-title {
+  color: var(--cream);
+}
+
+.lg-workflow .lg-section-sub {
+  color: rgba(248, 244, 237, 0.65);
+}
+
+.lg-workflow .lg-section-tag {
+  color: var(--gold-light);
+}
+
+.lg-workflow .lg-section-tag::before {
+  background: var(--gold-light);
+}
+
+.lg-wf {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 48px;
+  margin-top: 60px;
+}
+
+@media (max-width: 768px) {
+  .lg-wf {
+    grid-template-columns: 60px 1fr;
+    gap: 24px;
+  }
+}
+
+.lg-wf-timeline {
+  position: relative;
+  padding-top: 30px;
+}
+
+.lg-wf-timeline::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  bottom: 30px;
+  left: 50%;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    var(--gold) 0%,
+    var(--gold-deep) 50%,
+    rgba(212, 175, 55, 0.1) 100%
+  );
+  transform: translateX(-50%);
+}
+
+.lg-wf-dot {
+  position: relative;
+  z-index: 2;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 90px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.lg-wf-dot.active {
+  background: var(--gold);
+  color: var(--bordeaux-deep);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+}
+
+.lg-wf-card {
+  background: var(--ink-soft);
+  padding: 34px 30px;
+  margin-bottom: 36px;
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  transition: all 0.4s;
+}
+
+.lg-wf-card:hover {
+  border-color: var(--gold);
+  transform: translateX(8px);
+}
+
+.lg-wf-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+
+.lg-wf-desc {
+  font-size: 14px;
+  color: rgba(248, 244, 237, 0.65);
+  margin-bottom: 22px;
+}
+
+/* Calendrier */
+.lg-cal {
+  background: var(--ink);
+  padding: 24px;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.lg-cal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.lg-cal-month {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+.lg-cal-nav {
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  width: 32px;
+  height: 32px;
+  color: var(--cream);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.lg-cal-nav:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.lg-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.lg-cal-day-name {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: rgba(212, 175, 55, 0.6);
+  padding: 8px 0;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.lg-cal-day {
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--cream);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.lg-cal-day:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.lg-cal-day.weekend {
+  color: var(--gold-light);
+}
+
+.lg-cal-day.selected {
+  background: var(--gold);
+  color: var(--bordeaux-deep);
+  font-weight: 700;
+  border-color: var(--gold);
+}
+
+.lg-cal-day.disabled {
+  color: rgba(248, 244, 237, 0.2);
+  cursor: not-allowed;
+}
+
+/* Options */
+.lg-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .lg-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lg-option {
+  background: var(--ink);
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lg-option:hover {
+  border-color: var(--gold);
+}
+
+.lg-option.selected {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.lg-option-ic {
+  font-size: 22px;
+}
+
+.lg-option-tx strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 2px;
+}
+
+.lg-option-tx small {
+  font-size: 12px;
+  color: rgba(248, 244, 237, 0.6);
+}
+
+/* Formules */
+.lg-formules {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 700px) {
+  .lg-formules {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lg-formule {
+  background: var(--ink);
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  padding: 22px 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.lg-formule:hover {
+  border-color: var(--gold);
+}
+
+.lg-formule.selected {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.lg-formule-name {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.lg-formule-desc {
+  font-size: 12px;
+  color: rgba(248, 244, 237, 0.6);
+  margin-bottom: 12px;
+  line-height: 1.4;
+  min-height: 48px;
+}
+
+.lg-formule-price {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.lg-formule-tva {
+  font-size: 10px;
+  color: rgba(248, 244, 237, 0.4);
+  font-style: italic;
+  margin-top: 2px;
+}
+
+/* Personnalisation Magazine Box */
+.lg-perso {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 600px) {
+  .lg-perso {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lg-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lg-input-group label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.lg-input-group input {
+  background: var(--ink);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  padding: 14px 16px;
+  color: var(--cream);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.lg-input-group input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.lg-themes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .lg-themes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.lg-theme {
+  background: var(--ink);
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  padding: 14px 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 15px;
+  color: rgba(248, 244, 237, 0.8);
+}
+
+.lg-theme:hover {
+  border-color: var(--gold);
+}
+
+.lg-theme.selected {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--gold-light);
+}
+
+/* Caution */
+.lg-caut-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lg-caut {
+  background: var(--ink);
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.lg-caut:hover {
+  border-color: var(--gold);
+}
+
+.lg-caut.selected {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.lg-caut-info strong {
+  display: block;
+  color: var(--cream);
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.lg-caut-info small {
+  color: rgba(248, 244, 237, 0.6);
+  font-size: 13px;
+}
+
+.lg-caut-price {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.lg-caut-price.free {
+  color: var(--success);
+}
+
+/* Logistique */
+.lg-logi {
+  background: var(--ink);
+  border: 1px solid var(--gold);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+@media (max-width: 600px) {
+  .lg-logi {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+.lg-logi-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lg-logi-ic {
+  font-size: 30px;
+}
+
+.lg-logi-tx strong {
+  display: block;
+  color: var(--cream);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.lg-logi-tx small {
+  color: rgba(248, 244, 237, 0.65);
+  font-size: 13px;
+}
+
+.lg-logi-price {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.lg-wf-cta {
+  margin-top: 60px;
+  text-align: center;
+}
+
+.lg-wf-recap {
+  background: var(--ink-soft);
+  border: 1px solid var(--gold);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.lg-wf-recap-label {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(248, 244, 237, 0.6);
+  font-weight: 600;
+}
+
+.lg-wf-recap-value {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 36px;
+  color: var(--gold-light);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.lg-wf-recap-tva {
+  font-size: 11px;
+  color: rgba(248, 244, 237, 0.45);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   CTA FINAL
+   ════════════════════════════════════════════════════════════════ */
+.lg-cta-final {
+  background: var(--bordeaux);
+  text-align: center;
+  padding: 140px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.lg-cta-final::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.2) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+}
+
+.lg-cta-final::after {
+  content: "";
+  position: absolute;
+  bottom: -100px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.15) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+}
+
+.lg-cta-final h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(40px, 6vw, 72px);
+  color: var(--cream);
+  font-weight: 500;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  max-width: 800px;
+  margin: 0 auto 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.lg-cta-final h2 em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.lg-cta-final p {
+  font-size: 18px;
+  color: rgba(248, 244, 237, 0.7);
+  margin: 0 auto 40px;
+  max-width: 600px;
+  position: relative;
+  z-index: 2;
+}
+
+.lg-cta-final .lg-btn-primary {
+  background: var(--gold);
+  color: var(--bordeaux-deep);
+  position: relative;
+  z-index: 2;
+}
+
+.lg-cta-final .lg-btn-primary:hover {
+  background: var(--gold-light);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   FOOTER
+   ════════════════════════════════════════════════════════════════ */
+.lg-footer {
+  background: var(--ink);
+  color: rgba(248, 244, 237, 0.6);
+  padding: 80px 0 30px;
+}
+
+.lg-footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+@media (max-width: 900px) {
+  .lg-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .lg-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lg-footer-brand .lg-logo {
+  color: var(--cream);
+}
+
+.lg-footer-brand .lg-logo .lumi {
+  color: var(--cream);
+}
+
+.lg-footer-brand .lg-logo .gala {
+  color: var(--gold-light);
+}
+
+.lg-footer-tag {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--gold-light);
+  margin-top: 16px;
+  max-width: 300px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.lg-footer-col h4 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.lg-footer-col a {
+  display: block;
+  color: rgba(248, 244, 237, 0.6);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 0;
+  transition: color 0.3s;
+}
+
+.lg-footer-col a:hover {
+  color: var(--gold-light);
+}
+
+.lg-footer-zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.lg-footer-zones span {
+  font-size: 11px;
+  color: rgba(248, 244, 237, 0.5);
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  padding: 5px 10px;
+  border-radius: 50px;
+}
+
+.lg-footer-bottom {
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+  padding-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 12px;
+  color: rgba(248, 244, 237, 0.5);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   WHATSAPP FLOTTANT
+   ════════════════════════════════════════════════════════════════ */
+.lg-wa {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px -8px rgba(37, 211, 102, 0.6);
+  z-index: 99;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.lg-wa:hover {
+  transform: scale(1.08);
+  box-shadow: 0 15px 40px -8px rgba(37, 211, 102, 0.7);
+}
+
+.lg-wa svg {
+  width: 32px;
+  height: 32px;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .lg-wa {
+    bottom: 18px;
+    right: 18px;
+    width: 54px;
+    height: 54px;
+  }
+  .lg-wa svg {
+    width: 28px;
+    height: 28px;
+  }
+}

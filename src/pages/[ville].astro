@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Events from '../components/Events.astro';
+import WhyUs from '../components/WhyUs.astro';
+import MirrorSection from '../components/MirrorSection.astro';
+import MagazineSection from '../components/MagazineSection.astro';
+import Pricing from '../components/Pricing.astro';
+import BookingTunnel from '../components/BookingTunnel.astro';
+import CityLinks from '../components/CityLinks.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { cities } from '../data/cities';
+
+export function getStaticPaths() {
+  return cities.map((city) => ({
+    params: { ville: city.slug },
+    props: { city },
+  }));
+}
+
+const { city } = Astro.props;
+const title = `Location Miroir Magique à ${city.name} (${city.zipCode}) — Photobooth Premium`;
+const description = `Louez votre Miroir Magique et Magazine Box personnalisé à ${city.name}. Animation photo premium pour mariages et événements en ${city.department} (${city.name}). Livraison incluse.`;
+---
+
+<Layout title={title} description={description}>
+	<Navbar />
+	<main>
+    <div class="seo-banner">
+      <div class="container">
+        <p>Expert local en événementiel à <strong>{city.name}</strong></p>
+      </div>
+    </div>
+		<Hero />
+		<Events />
+		<WhyUs />
+		<MirrorSection />
+		<MagazineSection />
+		<Pricing />
+		<BookingTunnel />
+		<CityLinks />
+	</main>
+	<Footer />
+	<WhatsAppButton />
+</Layout>
+
+<style>
+	main {
+		width: 100%;
+	}
+  .seo-banner {
+    background: var(--bordeaux-deep);
+    color: var(--gold-light);
+    padding: 10px 0;
+    font-size: 13px;
+    text-align: center;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 80px; /* Offset for fixed nav */
+  }
+  .seo-banner strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+</style>

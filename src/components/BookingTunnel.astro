@@ -1,0 +1,236 @@
+---
+---
+<section class="lg-workflow" id="reservation">
+  <div class="container">
+    <div class="lg-section-tag">Réservation en ligne</div>
+    <h2 class="lg-section-title">Réserver en <em>5 minutes.</em></h2>
+    <p class="lg-section-sub">Un parcours clair et sécurisé : date, formule, personnalisation Magazine Box, paiement Stripe. Confirmation immédiate par e-mail.</p>
+    <div class="lg-wf">
+      <div class="lg-wf-timeline">
+        <div class="lg-wf-dot active">1</div>
+        <div class="lg-wf-dot">2</div>
+        <div class="lg-wf-dot">3</div>
+        <div class="lg-wf-dot">4</div>
+        <div class="lg-wf-dot">5</div>
+        <div class="lg-wf-dot">6</div>
+      </div>
+      <div>
+
+        <!-- ÉTAPE 1 — DATE -->
+        <div class="lg-wf-card">
+          <div class="lg-wf-title">📅 Date de votre événement</div>
+          <p class="lg-wf-desc">Sélectionnez votre date dans le calendrier temps réel.</p>
+          <div class="lg-cal">
+            <div class="lg-cal-head"><button class="lg-cal-nav">‹</button><div class="lg-cal-month">Juin 2026</div><button class="lg-cal-nav">›</button></div>
+            <div class="lg-cal-grid">
+              <div class="lg-cal-day-name">Lu</div><div class="lg-cal-day-name">Ma</div><div class="lg-cal-day-name">Me</div><div class="lg-cal-day-name">Je</div><div class="lg-cal-day-name">Ve</div><div class="lg-cal-day-name">Sa</div><div class="lg-cal-day-name">Di</div>
+              <div class="lg-cal-day">1</div><div class="lg-cal-day">2</div><div class="lg-cal-day">3</div><div class="lg-cal-day">4</div><div class="lg-cal-day">5</div><div class="lg-cal-day weekend">6</div><div class="lg-cal-day weekend">7</div>
+              <div class="lg-cal-day">8</div><div class="lg-cal-day">9</div><div class="lg-cal-day">10</div><div class="lg-cal-day">11</div><div class="lg-cal-day">12</div><div class="lg-cal-day weekend selected">13</div><div class="lg-cal-day weekend">14</div>
+              <div class="lg-cal-day">15</div><div class="lg-cal-day">16</div><div class="lg-cal-day">17</div><div class="lg-cal-day">18</div><div class="lg-cal-day">19</div><div class="lg-cal-day weekend">20</div><div class="lg-cal-day weekend">21</div>
+              <div class="lg-cal-day">22</div><div class="lg-cal-day">23</div><div class="lg-cal-day">24</div><div class="lg-cal-day">25</div><div class="lg-cal-day">26</div><div class="lg-cal-day weekend">27</div><div class="lg-cal-day weekend">28</div>
+              <div class="lg-cal-day">29</div><div class="lg-cal-day">30</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 2 — TYPE D'ÉVÉNEMENT -->
+        <div class="lg-wf-card">
+          <div class="lg-wf-title">🎉 Type d'événement</div>
+          <p class="lg-wf-desc">Adaptons notre prestation à votre univers.</p>
+          <div class="lg-options">
+            <div class="lg-option selected" data-type="particulier"><div class="lg-option-ic">👰</div><div class="lg-option-tx"><strong>Particulier</strong><small>Mariage, anniversaire, baptême, EVJF</small></div></div>
+            <div class="lg-option" data-type="entreprise"><div class="lg-option-ic">🏢</div><div class="lg-option-tx"><strong>Entreprise</strong><small>Séminaire, lancement, soirée corporate</small></div></div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 3 — FORMULE -->
+        <div class="lg-wf-card">
+          <div class="lg-wf-title">📸 Choix de la formule</div>
+          <p class="lg-wf-desc">Trois formules pour s'adapter à votre événement.</p>
+          <div class="lg-formules">
+            <div class="lg-formule" data-formule="essence">
+              <div class="lg-formule-name">Essence</div>
+              <div class="lg-formule-desc">Miroir Magique seul · 6h · impressions illimitées</div>
+              <div class="lg-formule-price">599 €</div>
+              <div class="lg-formule-tva">TVA non applicable</div>
+            </div>
+            <div class="lg-formule selected" data-formule="signature">
+              <div class="lg-formule-name">Signature ⭐</div>
+              <div class="lg-formule-desc">Miroir + Magazine Box personnalisé · 8h</div>
+              <div class="lg-formule-price">849 €</div>
+              <div class="lg-formule-tva">TVA non applicable</div>
+            </div>
+            <div class="lg-formule" data-formule="prestige">
+              <div class="lg-formule-name">Prestige</div>
+              <div class="lg-formule-desc">Week-end V→L · 2 Magazine Box · animateur</div>
+              <div class="lg-formule-price">1 290 €</div>
+              <div class="lg-formule-tva">TVA non applicable</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 4 — PERSONNALISATION MAGAZINE BOX -->
+        <div class="lg-wf-card">
+          <div class="lg-wf-title">✨ Personnalisation Magazine Box</div>
+          <p class="lg-wf-desc">Vos noms, votre date, votre thème — votre Magazine Box est unique.</p>
+          <div class="lg-perso">
+            <div class="lg-input-group">
+              <label for="lgNames">Noms à imprimer</label>
+              <input type="text" id="lgNames" placeholder="ex : Marie &amp; Thomas">
+            </div>
+            <div class="lg-input-group">
+              <label for="lgDate">Date événement</label>
+              <input type="text" id="lgDate" placeholder="ex : 13 juin 2026">
+            </div>
+          </div>
+          <div class="lg-themes">
+            <div class="lg-theme selected" data-theme="wedding">Wedding</div>
+            <div class="lg-theme" data-theme="essence">Essence</div>
+            <div class="lg-theme" data-theme="vogue">Vogue</div>
+            <div class="lg-theme" data-theme="custom">Sur-mesure</div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 5 — CAUTION -->
+        <div class="lg-wf-card">
+          <div class="lg-wf-title">🛡️ Caution &amp; Assurance</div>
+          <p class="lg-wf-desc">Comment souhaitez-vous gérer la caution ?</p>
+          <div class="lg-caut-list">
+            <div class="lg-caut selected" data-caution="empreinte"><div class="lg-caut-info"><strong>Empreinte bancaire Stripe</strong><small>500 € gelés sur votre carte. Libérés automatiquement après restitution.</small></div><div class="lg-caut-price free">Gratuit</div></div>
+            <div class="lg-caut" data-caution="assurance"><div class="lg-caut-info"><strong>Assurance Dégradation</strong><small>Pas de chèque ni d'empreinte. Location sans aucune retenue possible.</small></div><div class="lg-caut-price">29 €</div></div>
+            <div class="lg-caut" data-caution="annulation"><div class="lg-caut-info"><strong>Assurance Annulation (option)</strong><small>Remboursement intégral en cas d'annulation imprévue justifiée.</small></div><div class="lg-caut-price">+19 €</div></div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 6 — LOGISTIQUE & PAIEMENT -->
+        <div class="lg-wf-card">
+          <div class="lg-wf-title">📦 Livraison &amp; Paiement</div>
+          <p class="lg-wf-desc">Tout est déjà compris dans le prix.</p>
+          <div class="lg-logi">
+            <div class="lg-logi-info">
+              <div class="lg-logi-ic">🚚</div>
+              <div class="lg-logi-tx">
+                <strong>Livraison + Installation + Reprise</strong>
+                <small>Toute l'Île-de-France · Installation par nos soins · Reprise après votre événement</small>
+              </div>
+            </div>
+            <div class="lg-logi-price">Inclus</div>
+          </div>
+          <div class="lg-wf-recap" style="margin-top:24px">
+            <div>
+              <div class="lg-wf-recap-label">Total à régler</div>
+              <div class="lg-wf-recap-tva">Acompte 30% à la réservation · Solde 7 jours avant l'événement</div>
+            </div>
+            <div class="lg-wf-recap-value" id="lgTotal">849 €</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="lg-wf-cta">
+      <a href="/checkout" id="lgCheckout" class="lg-btn-primary" style="background:var(--gold);color:var(--bordeaux-deep)">
+        Payer l'acompte sécurisé Stripe →
+      </a>
+      <p style="color:rgba(248,244,237,0.55);font-size:13px;margin-top:18px;font-style:italic">Paiement sécurisé Stripe · CB, Apple Pay, Google Pay · Confirmation immédiate</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Tarifs des formules pour le récap
+  const PRICES = {essence:599,signature:849,prestige:1290};
+  const CAUTIONS = {empreinte:0,assurance:29,annulation:19};
+  const STATE = {date:'13 juin 2026',type:'particulier',formule:'signature',caution:'empreinte',theme:'wedding',names:'',dateEvent:''};
+
+  // Selector helper
+  function setupSelector(selector,stateKey,attr){
+    document.querySelectorAll(selector).forEach(el=>{
+      el.addEventListener('click', function() {
+        this.parentNode.querySelectorAll(selector).forEach(s=>s.classList.remove('selected'));
+        this.classList.add('selected');
+        STATE[stateKey]=this.dataset[attr];
+        updateRecap();
+      });
+    });
+  }
+  setupSelector('.lg-option','type','type');
+  setupSelector('.lg-formule','formule','formule');
+  setupSelector('.lg-theme','theme','theme');
+  setupSelector('.lg-caut','caution','caution');
+
+  // Calendar
+  document.querySelectorAll('.lg-cal-day:not(.disabled)').forEach(d=>{
+    d.addEventListener('click',function(){
+      document.querySelectorAll('.lg-cal-day').forEach(x=>x.classList.remove('selected'));
+      this.classList.add('selected');
+      STATE.date=this.textContent.trim()+' juin 2026';
+    });
+  });
+
+  // Inputs
+  const namesInput=document.getElementById('lgNames');
+  const dateInput=document.getElementById('lgDate');
+  if(namesInput) namesInput.addEventListener('input',e=>STATE.names=(e.target as HTMLInputElement).value);
+  if(dateInput) dateInput.addEventListener('input',e=>STATE.dateEvent=(e.target as HTMLInputElement).value);
+
+  // Total recap
+  function updateRecap(){
+    const base=PRICES[STATE.formule]||849;
+    const caut=CAUTIONS[STATE.caution]||0;
+    const total=base+caut;
+    const el=document.getElementById('lgTotal');
+    if(el) el.textContent=total.toLocaleString('fr-FR')+' €';
+  }
+
+  // Package CTAs → preselect + scroll
+  document.querySelectorAll('.lg-pkg-cta').forEach(btn=>{
+    btn.addEventListener('click',function(e){
+      const pack=(this as HTMLElement).dataset.pack;
+      if(pack && pack!=='corporate' && PRICES[pack]){
+        document.querySelectorAll('.lg-formule').forEach(f=>{
+          f.classList.toggle('selected',(f as HTMLElement).dataset.formule===pack);
+        });
+        STATE.formule=pack;
+        updateRecap();
+      }
+    });
+  });
+
+  // Stripe Checkout — via API Action
+  const checkoutBtn=document.getElementById('lgCheckout');
+  if(checkoutBtn){
+    checkoutBtn.addEventListener('click',async function(e){
+      e.preventDefault();
+      
+      checkoutBtn.textContent = 'Chargement...';
+      checkoutBtn.style.opacity = '0.7';
+      checkoutBtn.style.pointerEvents = 'none';
+
+      try {
+        const response = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(STATE)
+        });
+
+        const { url, error } = await response.json();
+        
+        if (error) {
+          alert('Erreur : ' + error);
+          checkoutBtn.textContent = "Payer l'acompte sécurisé Stripe →";
+          checkoutBtn.style.opacity = '1';
+          checkoutBtn.style.pointerEvents = 'auto';
+          return;
+        }
+
+        window.location.href = url;
+      } catch (err) {
+        console.error(err);
+        alert('Une erreur est survenue lors de la redirection vers Stripe.');
+        checkoutBtn.textContent = "Payer l'acompte sécurisé Stripe →";
+        checkoutBtn.style.opacity = '1';
+        checkoutBtn.style.pointerEvents = 'auto';
+      }
+    });
+  }
+</script>

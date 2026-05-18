@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Events from '../components/Events.astro';
+import WhyUs from '../components/WhyUs.astro';
+import MirrorSection from '../components/MirrorSection.astro';
+import MagazineSection from '../components/MagazineSection.astro';
+import Pricing from '../components/Pricing.astro';
+import BookingTunnel from '../components/BookingTunnel.astro';
+import CityLinks from '../components/CityLinks.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+---
+
+<Layout title="LumiGala — Miroir Magique & Magazine Box pour mariages et événements">
+	<Navbar />
+	<main>
+		<Hero />
+		<Events />
+		<WhyUs />
+		<MirrorSection />
+		<MagazineSection />
+		<Pricing />
+		<BookingTunnel />
+		<CityLinks />
+	</main>
+	<Footer />
+	<WhatsAppButton />
+</Layout>
+
+<style>
+	main {
+		width: 100%;
+	}
+</style>

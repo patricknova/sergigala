@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { stripe } from '../lib/stripe';
+
+const sessionId = Astro.url.searchParams.get('session_id');
+let customerName = "";
+
+if (sessionId) {
+  try {
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    customerName = session.customer_details?.name || "";
+  } catch (e) {
+    console.error("Error retrieving session", e);
+  }
+}
+---
+
+<Layout title="Réservation Confirmée — LumiGala">
+  <main class="success-page">
+    <div class="container">
+      <div class="success-card">
+        <div class="icon">✨</div>
+        <h1>Merci {customerName} !</h1>
+        <p class="lead">Votre acompte a été reçu avec succès.</p>
+        <div class="recap">
+          <p>Une confirmation vient de vous être envoyée par e-mail.</p>
+          <p>Notre équipe va prendre contact avec vous sous 24h pour finaliser les détails de votre personnalisation Magazine Box.</p>
+        </div>
+        <a href="/" class="lg-btn-primary">Retour à l'accueil</a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .success-page {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 0;
+  }
+  .success-card {
+    background: var(--cream-deep);
+    padding: 60px 40px;
+    border: 1px solid var(--gold);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .icon {
+    font-size: 64px;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    color: var(--bordeaux-deep);
+    margin-bottom: 16px;
+  }
+  .lead {
+    font-size: 20px;
+    color: var(--gold-deep);
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+  .recap {
+    margin-bottom: 40px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+</style>
